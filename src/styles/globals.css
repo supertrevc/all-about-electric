@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-brand: 30 58 138;
+    --color-accent: 245 158 11;
+    --color-ink: 15 23 42;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-ink-body antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-ink tracking-tight;
+  }
+
+  ::selection {
+    background: rgb(var(--color-brand) / 0.15);
+    color: rgb(var(--color-brand));
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-white rounded-sm;
+  }
+}
+
+@layer components {
+  .container-prose {
+    @apply mx-auto max-w-7xl px-6;
+  }
+
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .heading-hero {
+    @apply font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.05] text-ink;
+  }
+
+  .heading-h2 {
+    @apply font-bold text-3xl sm:text-4xl tracking-tight leading-[1.15] text-ink;
+  }
+
+  .heading-h3 {
+    @apply font-bold text-2xl sm:text-3xl tracking-tight leading-tight text-ink;
+  }
+
+  .lead {
+    @apply text-lg leading-relaxed text-ink-body;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-brand;
+  }
+
+  .prose-legal h2 {
+    @apply text-2xl font-bold text-ink mt-10 mb-3;
+  }
+  .prose-legal h3 {
+    @apply text-lg font-bold text-ink mt-6 mb-2;
+  }
+  .prose-legal p {
+    @apply text-ink-body leading-relaxed;
+  }
+  .prose-legal ul {
+    @apply list-disc pl-6 space-y-1.5 text-ink-body;
+  }
+  .prose-legal a {
+    @apply text-brand underline underline-offset-2 hover:text-brand-600;
+  }
+}
