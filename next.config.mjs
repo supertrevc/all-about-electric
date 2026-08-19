@@ -34,7 +34,7 @@ const nextConfig = {
     return [
       {
         source: '/:path*',
-        headers: securityHeaders,
+        headers: [...securityHeaders, ...robotsHeaders],
       },
     ];
   },
