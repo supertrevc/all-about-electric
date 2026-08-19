@@ -5,6 +5,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { OrganizationSchema } from '@/components/seo/StructuredData';
 import { BUSINESS, SITE_URL } from '@/lib/constants';
+import { IS_INDEXABLE } from '@/lib/search-visibility.mjs';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -56,7 +57,37 @@ export const metadata: Metadata = {
     description:
       'Licensed master electricians serving Oro Valley, Tucson & SaddleBrooke. 17+ years experience.',
   },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+  /**
+   * Inherited by every route that does not set its own `robots`.
+   *
+   * Driven by SITE_SEARCH_VISIBILITY (src/lib/search-visibility.mjs) and
+   * noindex by default: this is a prospect concept, and it must not turn up in
+   * Google until the client buys the site and we launch it deliberately. The
+   * matching X-Robots-Tag header is set in the Next config.
+   */
+  robots: IS_INDEXABLE
+    ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      }
+    : {
+        index: false,
+        follow: false,
+        noarchive: true,
+        noimageindex: true,
+        googleBot: {
+          index: false,
+          follow: false,
+          noarchive: true,
+          noimageindex: true,
+        },
+      },
   formatDetection: { telephone: true, address: true, email: true },
 };
 

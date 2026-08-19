@@ -7,7 +7,9 @@ export const metadata: Metadata = {
   description:
     'Terms of service for All About Electric Service & Maintenance LLC — terms governing the use of our website and services.',
   alternates: { canonical: '/terms' },
-  robots: { index: true, follow: true },
+  // Inherits the root layout's robots, which is driven by SITE_SEARCH_VISIBILITY.
+  // Hardcoding index here overrode it and made this page claim to be indexable
+  // while the rest of the prospect demo was noindex.
 };
 
 export default function TermsPage() {

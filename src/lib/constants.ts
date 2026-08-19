@@ -12,7 +12,11 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-export const SITE_URL = 'https://allaboutelectricaz.com';
+// Prospect demo: the Vercel concept URL, NOT allaboutelectricaz.com. A demo must not
+// advertise the client's own domain as canonical/sitemap host — that is a
+// production signal the concept has not earned. Point it at the real domain
+// at launch, alongside SITE_SEARCH_VISIBILITY=public.
+export const SITE_URL = 'https://all-about-electric-nu.vercel.app';
 
 export const BUSINESS = {
   name: 'All About Electric Service & Maintenance LLC',
